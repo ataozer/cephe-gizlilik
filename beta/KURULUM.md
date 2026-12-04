@@ -28,3 +28,17 @@ Site `beta-site/` klasöründe. Firebase ayarı girilmezse "deneme modu"nda aç�
 - Oyuncu öneriye en çok 3 görsel ekleyebilir. Görseller telefonda küçültülüp (≤1600 px JPEG) Firestore'a, önerinin altındaki `gorseller` bölümüne yazılır. Firebase Storage gerekmez, Spark planında çalışır.
 - Bu özellik için `firestore.rules` güncellendi: Firebase Console → Firestore → Kurallar sekmesine yeni içeriği yapıştırıp **Yayınla**. Kurallar güncellenmezse görselsiz öneriler çalışmaya devam eder, görselli öneriler gönderilemez.
 - Yönetici panelinde **Yeni e-postalar** listesinden adres seçip "Seçilenleri geçersiz işaretle" (iki kez dokun) → oyuncu sarı "Geçersiz e-posta adresi" uyarısı ve "Doğru adresle tekrar kayıt ol" düğmesi görür. **Geçersiz** sekmesinden "Beklemeye al" ile geri alınır.
+
+## Topluluk (Google ile giriş, gönderi, yorum, beğeni, görsel)
+Sayfa: `#topluluk` (ana sayfada 💬 TOPLULUK kartı). Kod `topluluk.js`, kurallar `firestore.rules` içinde "TOPLULUK" bölümü.
+Açmak için Firebase Console'da (telefondan da yapılır) üç adım:
+1. Authentication → Sign-in method → **Google** → Etkinleştir → destek e-postası seç → Kaydet.
+2. Authentication → Settings → **Authorized domains** → `ataozer.github.io` ekli değilse ekle.
+3. Firestore → Kurallar → `beta/firestore.rules` içeriğinin tamamını yapıştır → **Yayınla**.
+
+- Veriler: `profiller/{uid}` (ad, Google fotoğrafı), `gonderiler/{id}` (+ `yorumlar`, `begeniler`, `gorseller` en çok 3 base64 JPEG), `sikayetler`, `engelli/{uid}`.
+- Herkes okur; yazmak için Google girişi gerekir. Aynı oyuncu 15 sn'de bir gönderi/yorum yazabilir (kural `profil.son`). Yönetici sınırsız.
+- Yönetici (`#admin` şifreyle giriş yapmış hesap) toplulukta "AtaCoplay · EKİP" rozetiyle yazar; her gönderide ⋯ → Sabitle, Sil, Yazarı engelle; 🚩 Şikâyetler sekmesi.
+- Öneri formu: oyuncu toplulukta giriş yaptıysa öneri `uid` ile gider; yönetici panelinde Öneriler → "↩️ Cevap yaz" ile verilen cevap oyuncuya Topluluk → 💡 Önerilerim'de görünür (yeni cevapta kırmızı nokta). E-posta bırakılmışsa "📧 E-postayla gönder" de var.
+- Yönetici Gmail adresiyle (`ata.coplay@gmail.com`) toplulukta **Google ile giriş yapma**; yönetici her zaman `#admin` şifre girişini kullansın (Google girişi şifre yöntemini hesaptan kaldırabilir).
+- Instagram/Facebook içi tarayıcıda Google girişi çalışmaz; sayfa "Chrome'da aç" düğmesi gösterir.

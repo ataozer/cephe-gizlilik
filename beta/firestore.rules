@@ -21,10 +21,13 @@ service cloud.firestore {
       allow update, delete: if admin();
     }
 
-    // Öneriler: herkes yalnızca yeni öneri ekleyebilir; okumayı, işaretlemeyi ve silmeyi yalnızca yönetici yapar.
+    // Öneriler: herkes yeni öneri ekleyebilir. Girişli oyuncu (uid) kendi önerilerini ve yöneticinin cevabını okur.
+    // Okundu işareti, cevap ve silme yalnızca yöneticide.
     match /oneriler/{id} {
-      allow read, update, delete: if admin();
-      allow create: if request.resource.data.keys().hasOnly(['metin', 'eposta', 'okundu', 'olusturma', 'gorsel'])
+      allow read: if admin()
+        || (request.auth != null && resource.data.get('uid', '') == request.auth.uid);
+      allow update, delete: if admin();
+      allow create: if request.resource.data.keys().hasOnly(['metin', 'eposta', 'okundu', 'olusturma', 'gorsel', 'uid', 'ad'])
         && request.resource.data.metin is string
         && request.resource.data.metin.size() >= 3
         && request.resource.data.metin.size() <= 1000
@@ -32,6 +35,10 @@ service cloud.firestore {
         && request.resource.data.eposta.size() <= 120
         && request.resource.data.okundu == false
         && request.resource.data.olusturma == request.time
+        && (!('uid' in request.resource.data)
+            || (request.auth != null && request.resource.data.uid == request.auth.uid))
+        && (!('ad' in request.resource.data)
+            || (request.resource.data.ad is string && request.resource.data.ad.size() <= 40))
         && (!('gorsel' in request.resource.data)
             || (request.resource.data.gorsel is int
                 && request.resource.data.gorsel >= 1
@@ -59,6 +66,135 @@ service cloud.firestore {
     match /ayar/{belge} {
       allow read: if true;
       allow write: if admin();
+    }
+
+    // ---------------- TOPLULUK ----------------
+    // Oyuncular Google ile giriş yapar; profil adı ve fotoğrafı paylaşımlarında herkese görünür.
+    // Herkes okur, yalnız girişli ve engellenmemiş oyuncu yazar. Yazma hızı profildeki "son" ile sınırlı:
+    // her gönderi/yorum aynı toplu yazmada profil.son = request.time yapar ve öncekinden en az 15 sn sonra olmalı.
+    function girisli() { return request.auth != null; }
+    function profil(uid) { return /databases/$(database)/documents/profiller/$(uid); }
+    function engelsiz() { return !exists(/databases/$(database)/documents/engelli/$(request.auth.uid)); }
+    function hizli() {
+      return admin()
+        || (getAfter(profil(request.auth.uid)).data.son == request.time
+            && get(profil(request.auth.uid)).data.son < request.time - duration.value(15, 's'));
+    }
+    function yazabilir() { return girisli() && engelsiz() && exists(profil(request.auth.uid)) && hizli(); }
+    function adGecerli(ad) {
+      return ad is string && ad.size() >= 2 && ad.size() <= 40
+        && (admin() || !ad.lower().matches('.*ata ?co ?play.*'));
+    }
+    function fotoGecerli(f) {
+      return f is string && f.size() <= 600
+        && (f == '' || f.matches('^https://[a-z0-9-]+[.]googleusercontent[.]com/[^ ]*$'));
+    }
+    function kimlikUyar(d) {
+      return d.uid == request.auth.uid
+        && d.ad == getAfter(profil(request.auth.uid)).data.ad
+        && d.foto == getAfter(profil(request.auth.uid)).data.foto
+        && d.admin == admin()
+        && d.olusturma == request.time;
+    }
+
+    match /profiller/{uid} {
+      allow read: if true;
+      allow create: if girisli() && request.auth.uid == uid && engelsiz()
+        && request.resource.data.keys().hasOnly(['ad', 'foto', 'olusturma', 'son'])
+        && adGecerli(request.resource.data.ad)
+        && fotoGecerli(request.resource.data.foto)
+        && request.resource.data.olusturma == request.time
+        && request.resource.data.son == timestamp.value(0);
+      allow update: if girisli() && request.auth.uid == uid && engelsiz()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ad', 'foto', 'son'])
+        && adGecerli(request.resource.data.ad)
+        && fotoGecerli(request.resource.data.foto)
+        && (request.resource.data.son == resource.data.son || request.resource.data.son == request.time);
+      allow delete: if (girisli() && request.auth.uid == uid) || admin();
+    }
+
+    match /engelli/{uid} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /sikayetler/{id} {
+      allow read, delete: if admin();
+      allow create: if girisli()
+        && request.resource.data.keys().hasOnly(['yol', 'neden', 'uid', 'olusturma'])
+        && request.resource.data.yol is string && request.resource.data.yol.size() <= 200
+        && request.resource.data.neden is string && request.resource.data.neden.size() <= 300
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.olusturma == request.time;
+    }
+
+    match /gonderiler/{gid} {
+      allow read: if true;
+      allow create: if yazabilir()
+        && request.resource.data.keys().hasOnly(['uid', 'ad', 'foto', 'admin', 'metin', 'oyun', 'tur', 'gorsel', 'yorum', 'begeni', 'sabit', 'olusturma'])
+        && kimlikUyar(request.resource.data)
+        && request.resource.data.metin is string && request.resource.data.metin.size() <= 2000
+        && (request.resource.data.metin.size() >= 1 || request.resource.data.gorsel > 0)
+        && request.resource.data.oyun in ['GENEL', 'CEPHE', 'SANCAK']
+        && request.resource.data.tur in ['sohbet', 'oneri', 'hata']
+        && request.resource.data.gorsel is int && request.resource.data.gorsel >= 0 && request.resource.data.gorsel <= 3
+        && request.resource.data.yorum == 0
+        && request.resource.data.begeni == 0
+        && request.resource.data.sabit == false;
+      allow update: if admin()
+        // yorum sayacı: yorum eklenirken/silinirken ±1 (hız sınırlı)
+        || (girisli() && engelsiz() && exists(profil(request.auth.uid)) && hizli()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['yorum'])
+            && (request.resource.data.yorum == resource.data.yorum + 1
+                || (request.resource.data.yorum == resource.data.yorum - 1 && resource.data.yorum > 0)))
+        // beğeni sayacı: kendi beğeni belgesiyle birlikte ±1
+        || (girisli()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['begeni'])
+            && ((request.resource.data.begeni == resource.data.begeni + 1
+                 && !exists(/databases/$(database)/documents/gonderiler/$(gid)/begeniler/$(request.auth.uid))
+                 && existsAfter(/databases/$(database)/documents/gonderiler/$(gid)/begeniler/$(request.auth.uid)))
+             || (request.resource.data.begeni == resource.data.begeni - 1
+                 && exists(/databases/$(database)/documents/gonderiler/$(gid)/begeniler/$(request.auth.uid))
+                 && !existsAfter(/databases/$(database)/documents/gonderiler/$(gid)/begeniler/$(request.auth.uid)))));
+      allow delete: if admin() || (girisli() && resource.data.uid == request.auth.uid);
+
+      match /yorumlar/{yid} {
+        allow read: if true;
+        allow create: if yazabilir()
+          && exists(/databases/$(database)/documents/gonderiler/$(gid))
+          && request.resource.data.keys().hasOnly(['uid', 'ad', 'foto', 'admin', 'metin', 'olusturma'])
+          && kimlikUyar(request.resource.data)
+          && request.resource.data.metin is string
+          && request.resource.data.metin.size() >= 1 && request.resource.data.metin.size() <= 1000;
+        allow delete: if admin() || (girisli() && resource.data.uid == request.auth.uid);
+      }
+
+      match /begeniler/{uid} {
+        allow read: if true;
+        allow create: if girisli() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['t'])
+          && request.resource.data.t == request.time
+          && getAfter(/databases/$(database)/documents/gonderiler/$(gid)).data.begeni
+             == get(/databases/$(database)/documents/gonderiler/$(gid)).data.begeni + 1;
+        allow delete: if girisli() && request.auth.uid == uid
+          && (!existsAfter(/databases/$(database)/documents/gonderiler/$(gid))
+              || getAfter(/databases/$(database)/documents/gonderiler/$(gid)).data.begeni
+                 == get(/databases/$(database)/documents/gonderiler/$(gid)).data.begeni - 1);
+      }
+
+      // Gönderi görselleri (base64 JPEG): yalnız gönderiyle aynı toplu yazmada, en çok 3.
+      match /gorseller/{no} {
+        allow read: if true;
+        allow create: if girisli() && no in ['0', '1', '2']
+          && !exists(/databases/$(database)/documents/gonderiler/$(gid))
+          && getAfter(/databases/$(database)/documents/gonderiler/$(gid)).data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['veri'])
+          && request.resource.data.veri is string
+          && request.resource.data.veri.size() > 100
+          && request.resource.data.veri.size() <= 600000;
+        allow delete: if admin()
+          || (girisli() && get(/databases/$(database)/documents/gonderiler/$(gid)).data.uid == request.auth.uid);
+      }
     }
   }
 }

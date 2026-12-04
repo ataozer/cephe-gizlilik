@@ -155,10 +155,70 @@ textarea{resize:vertical;min-height:130px}
 .oyun-etiket{font:500 11px/1 var(--kod);letter-spacing:.14em;color:var(--soluk);text-transform:uppercase}
 .esle-ozet{font-size:13px;color:var(--soluk);font-variant-numeric:tabular-nums}
 .esle-yok{font:500 12px/1.5 var(--kod);color:var(--soluk);word-break:break-all}
+/* Topluluk */
+.sar.genis{max-width:680px}
+.tp-ust{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tp-ust h2{flex:1}
+.ben{display:flex;align-items:center;gap:8px;font:600 14px/1.2 var(--govde);background:var(--yuzey2);border:1px solid var(--cizgi);border-radius:20px;padding:4px 12px 4px 4px;cursor:pointer;color:var(--metin)}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:var(--yuzey2);display:inline-flex;align-items:center;justify-content:center;font:16px/1 var(--baslik);color:var(--pirinc);border:1px solid var(--cizgi);overflow:hidden}
+.av.k{width:28px;height:28px;font-size:13px}
+.google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:0;border-radius:4px;padding:14px 18px;font:600 15px/1 var(--govde);cursor:pointer;width:100%}
+.google svg{width:20px;height:20px}
+.uyari-kutu{border:1px dashed var(--pirinc);border-radius:6px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:10px;background:#2a230b}
+.tp-sekmeler{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tp-sekmeler button{flex:none;appearance:none;border:1px solid var(--cizgi);background:var(--yuzey2);color:var(--metin);border-radius:16px;padding:8px 12px;font:600 13px/1 var(--govde);cursor:pointer;display:flex;gap:6px;align-items:center}
+.tp-sekmeler button.on{border-color:var(--pirinc);color:var(--pirinc)}
+.yaz{display:flex;flex-direction:column;gap:10px;background:var(--zemin);border:1px solid var(--cizgi);border-radius:6px;padding:12px}
+.yaz textarea{min-height:84px;border:0;padding:4px 2px;background:transparent}
+.yaz textarea:focus{outline:none}
+.yaz .arac select{font:600 13px/1 var(--govde);color:var(--metin);background:var(--yuzey2);border:1px solid var(--cizgi);border-radius:4px;padding:9px 8px}
+.yaz .dugme{width:auto;padding:12px 18px;font-size:14px}
+.akis{display:flex;flex-direction:column;gap:12px}
+.gn{background:var(--zemin);border:1px solid var(--cizgi);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gn.sabit{border-color:var(--pirinc)}
+.gn.adm{box-shadow:inset 3px 0 0 var(--pirinc)}
+.gn-bas{display:flex;align-items:center;gap:10px}
+.gn-bas .kim{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gn-bas .ad{font:600 15px/1.2 var(--govde);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gn-bas .zm{font-size:12px;color:var(--soluk)}
+.rozet-adm{display:inline-block;margin-left:6px;font:600 10px/1 var(--kod);letter-spacing:.1em;padding:3px 5px;border-radius:3px;background:var(--pirinc);color:var(--pirinc-k);vertical-align:2px}
+.etk-k{font:600 10px/1 var(--kod);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:3px;border:1px solid var(--cizgi);color:var(--soluk)}
+.etk-k.oneri{color:var(--pirinc);border-color:#6b5520}
+.etk-k.hata{color:#ff8b78;border-color:#6b2a20}
+.etk-k.sabit{color:var(--pirinc-k);background:var(--pirinc);border-color:var(--pirinc)}
+.gn-metin{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.55}
+.gn-etk{display:flex;gap:6px;flex-wrap:wrap}
+.gn-alt{display:flex;align-items:center;gap:4px;border-top:1px solid var(--cizgi);padding-top:8px}
+.gn-alt button{appearance:none;border:0;background:none;color:var(--soluk);font:600 14px/1 var(--govde);padding:8px 10px;border-radius:4px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.gn-alt button:hover{background:var(--yuzey2)}
+.gn-alt button.on{color:#ff6b6b}
+.gn-alt .bosluk{flex:1}
+.menu{display:flex;flex-wrap:wrap;gap:6px}
+.menu .dugme.ikincil{padding:8px 10px;font-size:13px}
+.yorumlar{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--cizgi);padding-top:10px}
+.yr{display:flex;gap:8px}
+.yr .gv{flex:1;min-width:0;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.yr.adm .gv{border-color:var(--pirinc);background:#2a230b}
+.yr .ust-s{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;color:var(--soluk)}
+.yr .ust-s b{font:600 13px/1.2 var(--govde);color:var(--metin)}
+.yr .m{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
+.yr .ia{display:flex;gap:12px;font-size:12px}
+.yr .ia button{appearance:none;border:0;background:none;color:var(--soluk);font:600 12px/1 var(--govde);padding:2px 0;cursor:pointer}
+.yorum-yaz{display:flex;gap:8px;align-items:flex-end}
+.yorum-yaz textarea{min-height:44px;height:44px;padding:10px;font-size:15px;resize:none}
+.yorum-yaz .dugme{width:auto;padding:12px 14px;font-size:13px;flex:none}
+.cevap-k{border:1px solid var(--pirinc);background:#2a230b;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.cevap-k b{font:600 12px/1 var(--kod);letter-spacing:.08em;color:var(--pirinc)}
+.cevap-k div{white-space:pre-wrap;word-break:break-word;font-size:14px}
+.nokta-k{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kirmizi)}
+.topluluk-giris{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;color:var(--metin);background:linear-gradient(135deg,#2b2a14,var(--yuzey2));border:1px solid #6b5520;border-radius:6px;padding:16px;font:inherit}
+.topluluk-giris .buyuk{font-size:30px;line-height:1}
+.topluluk-giris b{font:20px/1 var(--baslik);letter-spacing:.06em;display:block;margin-bottom:6px}
+.topluluk-giris small{font-size:13px;color:var(--soluk)}
 </style>
 </head>
 <body>
-<main class="sar">
+<main class="sar" id="sar">
   <header class="ust">
     <div class="logo">ATACOPLAY</div>
     <div class="etiket" id="ustEtiket">Oyuncu Kayıt</div>
@@ -186,6 +246,7 @@ textarea{resize:vertical;min-height:130px}
         <span class="ok" aria-hidden="true">→</span>
       </button>
     </div>
+    <a class="topluluk-giris" href="#topluluk"><span class="buyuk">💬</span><span><b>TOPLULUK</b><small>Oyuncularla sohbet et, fikrini paylaş, ekran görüntüsü yükle. Cevaplarımızı burada görürsün.</small></span></a>
     <button class="dugme ikincil genis" id="oneriDugme" type="button">💡 Öneri gönder</button>
   </section>
 
@@ -254,12 +315,68 @@ textarea{resize:vertical;min-height:130px}
         <button class="dugme ikincil genis" id="gorselSec" type="button">📷 Görsel ekle</button>
         <div class="gorsel-not" id="gorselNot">Ekran görüntüsü ya da fotoğraf ekleyebilirsin.</div></div>
       <div class="alan"><label for="oneriPosta">E-posta (isteğe bağlı)</label><input type="email" id="oneriPosta" autocomplete="email" inputmode="email" maxlength="120" placeholder="Cevap almak istersen yaz"></div>
+      <div class="gorsel-not" id="oneriKimlikNot"></div>
       <div class="hata" id="oneriHata" role="alert"></div>
       <button class="dugme" id="oneriGonder" type="submit">Öneriyi gönder</button>
     </form>
     <div class="durum tamam" id="oneriTamam" role="status" hidden><span class="nokta"></span><div><b>Önerin alındı</b><small>Teşekkürler! Fikrin bize ulaştı.</small></div></div>
     <button class="dugme ikincil genis" id="oneriYeni" type="button" hidden>Bir öneri daha gönder</button>
     <div class="alt"><button type="button" id="oneriGeri">← Geri dön</button></div>
+  </section>
+
+  <!-- TOPLULUK -->
+  <section class="kart" id="topluluk" hidden>
+    <div class="tp-ust">
+      <h2>Topluluk</h2>
+      <button class="ben" type="button" id="tpBen" hidden></button>
+    </div>
+    <p class="soluk" id="tpTanit" style="font-size:14px">CEPHE ve SANCAK oyuncuları burada. Sohbet et, öneri ya da hata paylaş, görsel yükle. AtaCoplay ekibi rozetle cevap verir.</p>
+    <div id="tpGirisAlan" class="alan" hidden style="gap:10px">
+      <div class="uyari-kutu" id="tpUygulama" hidden>
+        <span>Instagram/Facebook içinden Google girişi açılmaz. Sayfayı tarayıcıda aç:</span>
+        <a class="dugme" id="tpTarayici" href="#">Chrome'da aç</a>
+        <small class="soluk">Olmazsa sağ üstteki ⋮ menüsünden "Tarayıcıda aç"ı seç.</small>
+      </div>
+      <button class="google" type="button" id="tpGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google ile giriş yap</button>
+      <small class="soluk" style="font-size:12px">Okumak için giriş gerekmez. Yazmak için Google ile gir; adın ve profil fotoğrafın paylaşımlarında herkese görünür, e-postan görünmez.</small>
+      <div class="hata" id="tpGirisHata" role="alert"></div>
+    </div>
+    <div class="tp-sekmeler" role="tablist" id="tpSekmeler">
+      <button type="button" data-s="akis" class="on">💬 Akış</button>
+      <button type="button" data-s="benim" hidden id="tpSekBenim">👤 Gönderilerim</button>
+      <button type="button" data-s="oneriler" hidden id="tpSekOneri">💡 Önerilerim <span class="nokta-k" id="tpOneriNokta" hidden></span></button>
+      <button type="button" data-s="sikayet" hidden id="tpSekSikayet">🚩 Şikâyetler <span class="rozet sifir" id="tpSikSay">0</span></button>
+    </div>
+    <div id="tpProfil" class="yaz" hidden>
+      <label for="tpAd">Görünen adın</label>
+      <input type="text" id="tpAd" maxlength="40" autocomplete="name">
+      <div class="arac"><button class="dugme" type="button" id="tpAdKaydet">Kaydet</button><span class="bosluk"></span><button class="dugme ikincil" type="button" id="tpCikis">Çıkış yap</button></div>
+      <button class="dugme ikincil tehlike" type="button" id="tpHesapSil">Hesabımı ve gönderilerimi sil</button>
+      <div class="hata" id="tpProfilHata" role="alert"></div>
+    </div>
+    <div id="tpYaz" class="yaz" hidden>
+      <textarea id="tpMetin" maxlength="2000" placeholder="Ne düşünüyorsun? Öneri, hata, strateji, ekran görüntüsü…"></textarea>
+      <input type="file" id="tpGorselDosya" accept="image/*" multiple hidden>
+      <div class="gorseller" id="tpGorselOn"></div>
+      <div class="arac">
+        <select id="tpOyun" aria-label="Oyun"><option value="GENEL">Genel</option><option value="CEPHE">CEPHE</option><option value="SANCAK">SANCAK</option></select>
+        <select id="tpTur" aria-label="Tür"><option value="sohbet">💬 Sohbet</option><option value="oneri">💡 Öneri</option><option value="hata">🐞 Hata</option></select>
+        <button class="dugme ikincil" type="button" id="tpGorselSec" aria-label="Görsel ekle">📷</button>
+        <span class="bosluk"></span>
+        <button class="dugme" type="button" id="tpPaylas">Paylaş</button>
+      </div>
+      <div class="hata" id="tpYazHata" role="alert"></div>
+    </div>
+    <div class="tp-sekmeler" id="tpFiltre" aria-label="Süz">
+      <button type="button" data-f="" class="on">Tümü</button>
+      <button type="button" data-f="CEPHE">CEPHE</button>
+      <button type="button" data-f="SANCAK">SANCAK</button>
+      <button type="button" data-f="oneri">💡 Öneriler</button>
+      <button type="button" data-f="hata">🐞 Hatalar</button>
+    </div>
+    <div class="akis" id="tpAkis"><div class="bos">Yükleniyor…</div></div>
+    <button class="dugme ikincil genis" type="button" id="tpDaha" hidden>Daha fazla göster</button>
+    <div class="alt"><a href="#" style="color:var(--soluk)">← Ana sayfa</a></div>
   </section>
 
   <!-- YÖNETİCİ GİRİŞ -->
@@ -276,7 +393,7 @@ textarea{resize:vertical;min-height:130px}
 
   <!-- YÖNETİCİ PANEL -->
   <section class="kart" id="adminPanel" hidden>
-    <div class="arac"><div class="adim-no" id="panelBaslik">Yönetici paneli</div><a class="dugme ikincil" id="oyunGecis" href="#admin-cephe">Cephe arşivi</a><span class="bosluk"></span><button class="dugme ikincil" type="button" id="cikisDugme">Çıkış</button></div>
+    <div class="arac"><div class="adim-no" id="panelBaslik">Yönetici paneli</div><a class="dugme ikincil" id="oyunGecis" href="#admin-cephe">Cephe arşivi</a><a class="dugme ikincil" href="#topluluk">💬 Topluluk</a><span class="bosluk"></span><button class="dugme ikincil" type="button" id="cikisDugme">Çıkış</button></div>
     <div class="sekmeler" role="tablist">
       <button class="sekme on" type="button" id="sekmeYeni" role="tab">Yeni e-postalar <span class="rozet" id="yeniSay">0</span></button>
       <button class="sekme" type="button" id="sekmeTamam" role="tab">Tamamlananlar <span class="rozet sifir" id="tamamSay">0</span></button>
@@ -344,10 +461,11 @@ textarea{resize:vertical;min-height:130px}
     </form>
   </section>
 
-  <footer class="alt">© AtaCoplay · CEPHE · SANCAK</footer>
+  <footer class="alt">© AtaCoplay · CEPHE · SANCAK · <a href="#topluluk" style="color:var(--soluk)">Topluluk</a></footer>
 </main>
 
 <script src="ayar.js"></script>
+<script src="topluluk.js"></script>
 <script>
 (function(){
   "use strict";
@@ -420,7 +538,7 @@ textarea{resize:vertical;min-height:130px}
       tamamla: function(ids){ var db = oku(); ids.forEach(function(id){ if (db.kayitlar[id]) { db.kayitlar[id].durum = "tamamlandi"; db.kayitlar[id].tamamlanma = Date.now(); } }); yaz(db); return Promise.resolve(); },
       ayarKaydet: function(alan, link){ var db = oku(); db.ayar[alan] = link; yaz(db); return Promise.resolve(); },
       durumYap: function(ids, durum){ var db = oku(); ids.forEach(function(id){ if (db.kayitlar[id]) { db.kayitlar[id].durum = durum; db.kayitlar[id].degisim = Date.now(); } }); yaz(db); return Promise.resolve(); },
-      oneriGonder: function(metin, eposta, gorseller){
+      oneriGonder: function(metin, eposta, gorseller, kim){
         var db = oku(); db.oneriler = db.oneriler || {}; db.gorseller = db.gorseller || {};
         var id = "o" + Date.now(), v = { metin:metin, eposta:eposta, okundu:false, olusturma:Date.now() };
         if (gorseller.length) { v.gorsel = gorseller.length; db.gorseller[id] = gorseller; }
@@ -429,6 +547,7 @@ textarea{resize:vertical;min-height:130px}
       oneriGorselleri: function(id){ return Promise.resolve(((oku().gorseller || {})[id]) || []); },
       oneriIzle: function(cb){ dinle(function(){ var o = oku().oneriler || {}; cb(Object.keys(o).map(function(id){ return Object.assign({ id:id }, o[id]); })); }); },
       oneriOkundu: function(id, v){ var db = oku(); if (db.oneriler && db.oneriler[id]) db.oneriler[id].okundu = v; yaz(db); return Promise.resolve(); },
+      oneriCevap: function(id, m){ var db = oku(); var o = db.oneriler && db.oneriler[id]; if (o) { o.cevap = m; o.cevapT = Date.now(); o.okundu = true; } yaz(db); return Promise.resolve(); },
       oneriSil: function(id){ var db = oku(); if (db.oneriler) delete db.oneriler[id]; if (db.gorseller) delete db.gorseller[id]; yaz(db); return Promise.resolve(); },
       elleIzle: function(cb){ dinle(function(){ cb(oku()[elleBelge()] || ""); }); },
       elleKaydet: function(m){ var db = oku(); db[elleBelge()] = m; LS.koy(K, JSON.stringify(db)); return Promise.resolve(); }
@@ -472,9 +591,10 @@ textarea{resize:vertical;min-height:130px}
       },
       ayarKaydet: function(alan, link){ var o = {}; o[alan] = link; return ayar.set(o, { merge:true }); },
       // Görseller öneriyle aynı toplu yazmada, öneri belgesinin altındaki "gorseller" koleksiyonuna gider (kimlik 0,1,2; base64 JPEG).
-      oneriGonder: function(metin, eposta, gorseller){
+      oneriGonder: function(metin, eposta, gorseller, kim){
         var ref = fs.collection("oneriler").doc(), b = fs.batch();
         var v = { metin:metin, eposta:eposta, okundu:false, olusturma: firebase.firestore.FieldValue.serverTimestamp() };
+        if (kim) { v.uid = kim.uid; v.ad = kim.ad; }
         if (gorseller.length) v.gorsel = gorseller.length;
         b.set(ref, v);
         gorseller.forEach(function(g, i){ b.set(ref.collection("gorseller").doc(String(i)), { veri:g }); });
@@ -487,6 +607,7 @@ textarea{resize:vertical;min-height:130px}
       },
       oneriIzle: function(cb, hataCb){ return fs.collection("oneriler").onSnapshot(function(q){ cb(q.docs.map(function(d){ return Object.assign({ id:d.id }, d.data({ serverTimestamps:"estimate" })); })); }, hataCb || function(){}); },
       oneriOkundu: function(id, v){ return fs.collection("oneriler").doc(id).update({ okundu:v }); },
+      oneriCevap: function(id, m){ return fs.collection("oneriler").doc(id).update({ cevap:m, cevapT: firebase.firestore.FieldValue.serverTimestamp(), okundu:true }); },
       oneriSil: function(id, n){
         var ref = fs.collection("oneriler").doc(id), b = fs.batch();
         for (var i=0;i<(n||0);i++) b.delete(ref.collection("gorseller").doc(String(i)));
@@ -506,7 +627,7 @@ textarea{resize:vertical;min-height:130px}
   }
 
   /* ---------- Oyuncu akışı ---------- */
-  var BOLUMLER = ["adim1","adim2","adim3","oneri","adminGiris","adminPanel"];
+  var BOLUMLER = ["adim1","adim2","adim3","oneri","topluluk","adminGiris","adminPanel"];
   function goster(id){ BOLUMLER.forEach(function(b){ $(b).hidden = (b !== id); }); window.scrollTo(0,0); }
 
   var playLink = A.SANCAK_LINK || "";
@@ -566,19 +687,20 @@ textarea{resize:vertical;min-height:130px}
 
   /* Görsel ekleme: telefonda küçültülüp JPEG'e çevrilir (en uzun kenar ≤1600 px, belge başına ≤ ~650 KB). */
   var GMAX = 3, GBOYUT = 880000, gorseller = [], gorselIsleniyor = 0;
-  function kucult(dosya){
+  function kucult(dosya, enMax, sinir){
+    sinir = sinir || GBOYUT;
     return new Promise(function(ok, red){
       var url = URL.createObjectURL(dosya), im = new Image();
       im.onload = function(){
         URL.revokeObjectURL(url);
-        var en = 1600, q = .82, w0 = im.naturalWidth, h0 = im.naturalHeight;
+        var en = enMax || 1600, q = .82, w0 = im.naturalWidth, h0 = im.naturalHeight;
         if (!w0 || !h0) { red(new Error("bos")); return; }
         for (var i=0;i<7;i++){
           var k = Math.min(1, en / Math.max(w0, h0)), c = document.createElement("canvas");
           c.width = Math.max(1, Math.round(w0*k)); c.height = Math.max(1, Math.round(h0*k));
           var x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0,0,c.width,c.height); x.drawImage(im, 0, 0, c.width, c.height);
           var s = c.toDataURL("image/jpeg", q).split(",")[1] || "";
-          if (s && s.length <= GBOYUT) { ok(s); return; }
+          if (s && s.length <= sinir) { ok(s); return; }
           en = Math.round(en*.8); q = Math.max(.55, q-.07);
         }
         red(new Error("buyuk"));
@@ -619,6 +741,12 @@ textarea{resize:vertical;min-height:130px}
     }, Promise.resolve()).then(function(){ gorselIsleniyor--; gorselCiz(); });
   });
 
+  // Topluluğa Google ile girmiş oyuncunun önerisi kimliğiyle gider; cevap Topluluk → Önerilerim'de görünür.
+  function oyuncu(){ return oturum && !adminMi(oturum) && !DEMO ? oturum : null; }
+  function oneriKimlik(){
+    var u = oyuncu(), n = $("oneriKimlikNot");
+    if (n) n.textContent = u ? "Cevabımızı Topluluk → 💡 Önerilerim bölümünde göreceksin." : "";
+  }
   $("oneriForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     var m = $("oneriMetin").value.trim(), e = $("oneriPosta").value.trim().toLowerCase();
@@ -627,7 +755,8 @@ textarea{resize:vertical;min-height:130px}
     if (m.length < 3) { $("oneriHata").textContent = "Lütfen önerini yaz (en az 3 karakter)."; return; }
     if (e && (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) || e.length > 120)) { $("oneriHata").textContent = "E-posta adresi geçersiz. Boş bırakabilir ya da düzeltebilirsin."; return; }
     var d = $("oneriGonder"); d.disabled = true; d.textContent = "Gönderiliyor…";
-    API.oneriGonder(("[" + $("oneriOyun").value + "] " + m).slice(0,1000), e, gorseller.slice(0, GMAX)).then(function(){
+    var u = oyuncu(), kim = u ? { uid:u.uid, ad:((window.TOPLULUK && TOPLULUK.ad()) || u.displayName || "").slice(0,40) } : null;
+    API.oneriGonder(("[" + $("oneriOyun").value + "] " + m).slice(0,1000), e, gorseller.slice(0, GMAX), kim).then(function(){
       $("oneriForm").hidden = true; $("oneriTamam").hidden = false; $("oneriYeni").hidden = false;
       $("oneriMetin").value = ""; $("oneriSayac").textContent = "0 / 1000"; gorselTemizle();
     }).catch(function(){ $("oneriHata").textContent = gorseller.length ? "Gönderilemedi. Görselleri kaldırıp tekrar deneyebilir ya da internet bağlantını kontrol edebilirsin." : "Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene."; })
@@ -820,13 +949,43 @@ textarea{resize:vertical;min-height:130px}
         if (silOnay !== o.id) { silOnay = o.id; oneriCiz(sonOneriler); return; }
         silOnay = null; API.oneriSil(o.id, o.gorsel || 0).catch(function(){ bilgi("Silinemedi."); });
       };
-      ar.appendChild(ok); ar.appendChild(sl);
+      var cv = document.createElement("button"); cv.type = "button"; cv.className = "dugme ikincil";
+      cv.textContent = o.cevap ? "✏️ Cevabı düzenle" : "↩️ Cevap yaz";
+      cv.onclick = function(){ cevapAcik[o.id] = !cevapAcik[o.id]; oneriCiz(sonOneriler); };
+      ar.appendChild(ok); ar.appendChild(cv); ar.appendChild(sl);
       el.appendChild(mt);
+      if (o.ad) { var kimS = document.createElement("span"); kimS.className = "gorsel-not"; kimS.textContent = "👤 " + o.ad + " (Topluluk üyesi, cevabı sitede görür)"; el.appendChild(kimS); }
+      if (o.cevap && !cevapAcik[o.id]) { var ck = document.createElement("div"); ck.className = "cevap-k"; var cb = document.createElement("b"); cb.textContent = "CEVABIN · " + zaman(o.cevapT); var cm = document.createElement("div"); cm.textContent = o.cevap; ck.appendChild(cb); ck.appendChild(cm); el.appendChild(ck); }
+      if (cevapAcik[o.id]) el.appendChild(cevapFormu(o));
       if (o.gorsel > 0) el.appendChild(oneriGorselAlan(o));
       el.appendChild(ob); el.appendChild(ar); kap.appendChild(el);
     });
   }
-  var sonOneriler = [];
+  var sonOneriler = [], cevapAcik = {}, cevapTaslak = {};
+  function cevapFormu(o){
+    var f = document.createElement("div"); f.className = "alan"; f.style.gap = "8px";
+    var t = document.createElement("textarea"); t.maxLength = 2000; t.style.minHeight = "90px";
+    t.placeholder = "Oyuncuya cevabın…"; t.value = cevapTaslak[o.id] != null ? cevapTaslak[o.id] : (o.cevap || "");
+    t.oninput = function(){ cevapTaslak[o.id] = t.value; };
+    var ar = document.createElement("div"); ar.className = "arac";
+    var g = document.createElement("button"); g.type = "button"; g.className = "dugme"; g.style.width = "auto"; g.style.padding = "12px 16px"; g.style.fontSize = "14px";
+    g.textContent = o.uid ? "Cevabı kaydet (oyuncu sitede görür)" : "Cevabı kaydet";
+    g.onclick = function(){
+      var m = t.value.trim(); if (!m) { bilgi("Cevap boş olamaz."); return; }
+      g.disabled = true;
+      API.oneriCevap(o.id, m).then(function(){ delete cevapTaslak[o.id]; cevapAcik[o.id] = false; bilgi("Cevap kaydedildi."); oneriCiz(sonOneriler); })
+        .catch(function(){ g.disabled = false; bilgi("Cevap kaydedilemedi."); });
+    };
+    ar.appendChild(g);
+    if (o.eposta) {
+      var ml = document.createElement("a"); ml.className = "dugme ikincil"; ml.textContent = "📧 E-postayla gönder";
+      ml.onclick = function(){ ml.href = "mailto:" + encodeURIComponent(o.eposta) + "?subject=" + encodeURIComponent("AtaCoplay · Önerin hakkında") + "&body=" + encodeURIComponent(t.value + "\n\n— Önerin: " + o.metin); };
+      ar.appendChild(ml);
+    }
+    f.appendChild(t); f.appendChild(ar);
+    if (!o.uid && !o.eposta) { var n = document.createElement("span"); n.className = "gorsel-not"; n.textContent = "Bu öneri girişsiz ve e-postasız gönderilmiş; cevabı oyuncu göremez, yalnız kayıt için saklanır."; f.appendChild(n); }
+    return f;
+  }
   $("hepsiSec").onclick = function(){
     var hepsi = yeniler.every(function(k){ return secili[k.id]; });
     yeniler.forEach(function(k){ secili[k.id] = !hepsi; }); yeniCiz();
@@ -976,26 +1135,32 @@ textarea{resize:vertical;min-height:130px}
 
   /* ---------- Yönlendirme ---------- */
   var oturum = null;
+  function adminMi(u){ return !!u && (DEMO || (u.email || "").toLowerCase() === (A.ADMIN_EPOSTA || "").toLowerCase()); }
   function yonlendir(){
     var admin = location.hash === "#admin" || location.hash === "#admin-cephe";
+    $("sar").classList.toggle("genis", location.hash === "#topluluk");
+    if (location.hash === "#topluluk") { $("ustEtiket").textContent = "Topluluk"; goster("topluluk"); if (window.TOPLULUK) TOPLULUK.ac(); return; }
     if (admin && panelKuruldu && panelKurulanOyun !== panelOyun()) { location.reload(); return; }
     $("ustEtiket").textContent = admin ? "Yönetim · " + (panelOyun() === "cephe" ? "CEPHE arşivi" : "SANCAK") : "Oyuncu Kayıt";
     if (admin) {
-      if (oturum) { goster("adminPanel"); panelKur(); sekme(aktifSekme); }
+      if (adminMi(oturum)) { goster("adminPanel"); panelKur(); sekme(aktifSekme); }
       else goster("adminGiris");
       return;
     }
     var k = null; try { k = JSON.parse(LS.al("sancak_kayit")); } catch(e){}
     if (k && k.id) kayitAc(k.id, k.eposta); else if ($("adim2").hidden && $("adim3").hidden) goster("adim1");
-    else if (!$("adminGiris").hidden || !$("adminPanel").hidden) goster("adim1");
+    else if (!$("adminGiris").hidden || !$("adminPanel").hidden || !$("topluluk").hidden) goster("adim1");
   }
 
+  window.ATA = { $:$, LS:LS, A:A, goster:goster, zaman:zaman, ms:ms, kucult:kucult, buyukAc:buyukAc, adminMi:adminMi,
+    demo:function(){ return DEMO; }, oturum:function(){ return oturum; } };
   linkGuncelle();
   hazirla().then(function(){
+    if (window.TOPLULUK) TOPLULUK.kur(DEMO ? null : firebase);
     API.ayarIzle(function(a){ var alan = panelOyun() === "cephe" ? "link" : "sancakLink";
       if (a && a.sancakLink) { playLink = a.sancakLink; linkGuncelle(); }
       if (!$("linkGir").value) $("linkGir").value = (a && a[alan]) || (alan === "link" ? A.PLAY_LINK || "" : ""); });
-    API.oturumIzle(function(u){ oturum = u; yonlendir(); });
+    API.oturumIzle(function(u){ oturum = u; oneriKimlik(); if (window.TOPLULUK) TOPLULUK.oturum(u); yonlendir(); });
     window.addEventListener("hashchange", yonlendir);
     yonlendir();
   }).catch(function(){
