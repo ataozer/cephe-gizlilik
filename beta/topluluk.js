@@ -23,8 +23,9 @@
   // Basit küfür maskesi (yalnız görünümde; tam kelime eşleşmesi)
   var KUFUR = /(^|[^a-zçğıöşü])(amk|aq|amq|oç|orospu\w*|piç\w*|yarra\w*|siktir\w*|sikerim|sikeyim|amına|amina|ananı|gavat\w*|pezeven\w*)(?=$|[^a-zçğıöşü])/gi;
   function temiz(m){ return String(m || "").replace(KUFUR, function(_, on, k){ return on + k.charAt(0) + "***"; }); }
-  function avatar(ad, foto, kucuk){
+  function avatar(ad, foto, kucuk, ekip){
     var a;
+    if (ekip) { a = el("img", "av" + (kucuk ? " k" : "")); a.src = "logo-atacoplay.png"; a.alt = "AtaCoplay"; return a; }
     if (foto && /^https:\/\//.test(foto)) { a = el("img", "av" + (kucuk ? " k" : "")); a.src = foto; a.alt = ""; a.referrerPolicy = "no-referrer"; a.loading = "lazy";
       a.onerror = function(){ var y = avatar(ad, "", kucuk); a.replaceWith(y); }; }
     else a = el("span", "av" + (kucuk ? " k" : ""), (String(ad || "?").trim().charAt(0) || "?").toLocaleUpperCase("tr"));
@@ -55,7 +56,7 @@
     var b = $("tpBen"); b.hidden = !giris; b.textContent = "";
     if (giris) {
       var ad = adminMi() ? "AtaCoplay" : (benProfil && benProfil.ad) || ben.displayName || "Oyuncu";
-      b.appendChild(avatar(ad, adminMi() ? "" : (benProfil && benProfil.foto) || ben.photoURL, true));
+      b.appendChild(avatar(ad, (benProfil && benProfil.foto) || ben.photoURL, true, adminMi()));
       b.appendChild(el("span", null, ad + (adminMi() ? " · yönetici" : "")));
     }
     $("tpYaz").hidden = !giris || benEngelli;
@@ -184,7 +185,7 @@
   function kartCiz(g){
     var k = el("article", "gn" + (g.sabit ? " sabit" : "") + (g.admin ? " adm" : ""));
     var bas = el("div", "gn-bas");
-    bas.appendChild(avatar(g.ad, g.foto));
+    bas.appendChild(avatar(g.ad, g.foto, false, g.admin));
     var kim = el("div", "kim"), ad = el("span", "ad", g.ad || "Oyuncu");
     if (g.admin) ad.appendChild(el("span", "rozet-adm", "EKİP"));
     kim.appendChild(ad); kim.appendChild(el("span", "zm", zaman(g.olusturma)));
@@ -300,7 +301,7 @@
     else if (!l.length) a.appendChild(el("div", "gorsel-not", "Henüz yorum yok."));
     (l || []).forEach(function(y){
       var r = el("div", "yr" + (y.admin ? " adm" : ""));
-      r.appendChild(avatar(y.ad, y.foto, true));
+      r.appendChild(avatar(y.ad, y.foto, true, y.admin));
       var gv = el("div", "gv"), us = el("div", "ust-s"), b = el("b", null, y.ad || "Oyuncu");
       if (y.admin) b.appendChild(el("span", "rozet-adm", "EKİP"));
       us.appendChild(b); us.appendChild(el("span", null, zaman(y.olusturma)));
