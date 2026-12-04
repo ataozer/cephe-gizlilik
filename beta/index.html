@@ -142,8 +142,7 @@ textarea{resize:vertical;min-height:130px}
   background:var(--yuzey2);border:1px solid var(--cizgi);border-radius:6px;padding:18px 16px;font:inherit;transition:border-color .15s,transform .15s}
 .oyun:hover{border-color:var(--pirinc)}
 .oyun:active{transform:translateY(1px)}
-.oyun .amblem{flex:none;width:54px;height:54px;border-radius:6px;display:grid;place-items:center;font:26px/1 var(--baslik);color:var(--pirinc-k);background:var(--pirinc)}
-.oyun.sancak .amblem{background:var(--kirmizi);color:#fff}
+.oyun .amblem{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--zemin);box-shadow:0 2px 8px #0008}
 .oyun .ic{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .oyun .ad{font:24px/1 var(--baslik);letter-spacing:.06em}
 .oyun .alt-yazi{font-size:13px;color:var(--soluk)}
@@ -175,13 +174,13 @@ textarea{resize:vertical;min-height:130px}
     <p class="soluk">CEPHE'yi Google Play'den hemen indir ya da yeni oyunumuz SANCAK'ın kapalı betasına kayıt ol.</p>
     <div class="oyunlar">
       <a class="oyun cephe" id="cepheKart" href="https://play.google.com/store/apps/details?id=co.ata.cephe" target="_blank" rel="noopener">
-        <span class="amblem" aria-hidden="true">C</span>
+        <img class="amblem" src="ikon-cephe.png" alt="" width="64" height="64">
         <span class="ic"><span class="ad">CEPHE</span><span class="alt-yazi">Büyük strateji · Android</span>
           <span class="rozetd play"><i></i>Şu anda Google Play'de</span></span>
         <span class="ok" aria-hidden="true">↗</span>
       </a>
       <button class="oyun sancak" id="katilDugme" type="button">
-        <span class="amblem" aria-hidden="true">S</span>
+        <img class="amblem" src="ikon-sancak.png" alt="" width="64" height="64">
         <span class="ic"><span class="ad">SANCAK</span><span class="alt-yazi">Yeni oyunumuz · Kayıt ol, ilk sen oyna</span>
           <span class="rozetd beta"><i></i>Aktif kapalı beta</span></span>
         <span class="ok" aria-hidden="true">→</span>
