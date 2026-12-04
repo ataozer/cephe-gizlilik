@@ -15,7 +15,9 @@ Site `beta-site/` klasöründe. Firebase ayarı girilmezse "deneme modu"nda aç�
 
 ## 2. Yayın
 - Site bu depoda `beta/` klasöründe; GitHub Pages zaten bu depodan yayın yapıyor.
-- Adres: `https://ataozer.github.io/cephe-gizlilik/beta/` · Yönetici: `https://ataozer.github.io/cephe-gizlilik/beta/#admin`
+- Adres: `https://ataozer.github.io/cephe-gizlilik/beta/` · Yönetici (SANCAK): `https://ataozer.github.io/cephe-gizlilik/beta/#admin` · CEPHE arşivi: `.../beta/#admin-cephe`
+- Giriş ekranı AtaCoplay oyun seçimi: CEPHE kartı Google Play sayfasını açar, SANCAK kartı kapalı beta kaydına götürür.
+- SANCAK kaydının kimliği SHA-256("sancak:" + e-posta), eski CEPHE kayıtlarınınki SHA-256(e-posta); panel listeleri buna göre ayırır, Firestore kuralı değişmedi. SANCAK test bağlantısı panelden girilir (`ayar/genel.sancakLink`), elle girilen liste `yonetim/elle_sancak`.
 
 ## Kullanım
 - Yönetici panelinde **Yeni e-postalar** → "Seçilenleri kopyala" → Play Console > Test > Kapalı test > Test kullanıcıları listesine yapıştır.

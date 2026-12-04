@@ -1,4 +1,4 @@
-// CEPHE Kapalı Beta sitesi ayarları.
+// AtaCoplay kayıt sitesi ayarları (CEPHE Google Play'de, SANCAK kapalı beta).
 // FIREBASE boş bırakılırsa site "deneme modu"nda çalışır (veriler yalnızca o tarayıcıda tutulur).
 // Firebase Console > Proje ayarları > Web uygulaması > firebaseConfig değerlerini buraya yapıştır.
 window.BETA_AYAR = {
@@ -10,6 +10,8 @@ window.BETA_AYAR = {
   },
   // Yönetici hesabı (Firebase Authentication'da bu e-postayla oluşturulacak; firestore.rules ile aynı olmalı)
   ADMIN_EPOSTA: "ata.coplay@gmail.com",
-  // Kayıt tamamlanınca oyuncuya gösterilecek varsayılan bağlantı (panelden değiştirilebilir)
+  // SANCAK kaydı tamamlanınca gösterilecek test bağlantısı (boşsa yönetici panelinden girilen ayar/genel.sancakLink kullanılır)
+  SANCAK_LINK: "",
+  // Eski CEPHE kapalı beta bağlantısı (CEPHE arşiv paneli için)
   PLAY_LINK: "https://play.google.com/apps/testing/co.ata.cephe"
 };
