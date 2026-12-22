@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>AtaCoplay Kayıt</title>
-<meta name="description" content="AtaCoplay oyunları: CEPHE Google Play'de, SANCAK kapalı betada. Gmail adresini yaz, 1 dakikada SANCAK test listesine gir.">
+<meta name="description" content="AtaCoplay oyunları: CEPHE Google Play'de, CLUB LEGACY 27 ve SANCAK kapalı betada. Gmail adresini yaz, 1 dakikada test listesine gir.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AtaCoplay">
 <meta property="og:title" content="AtaCoplay Kayıt · SANCAK kapalı beta">
@@ -231,8 +231,14 @@ textarea{resize:vertical;min-height:130px}
     <div class="adimlar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <div class="adim-no">Adım 1 / 3 · Oyununu seç</div>
     <h1>Oyunlarımıza katıl.</h1>
-    <p class="soluk">CEPHE'yi Google Play'den hemen indir ya da yeni oyunumuz SANCAK'ın kapalı betasına kayıt ol.</p>
+    <p class="soluk">CEPHE'yi Google Play'den hemen indir ya da CLUB LEGACY 27 ve SANCAK kapalı betalarına kayıt ol.</p>
     <div class="oyunlar">
+      <button class="oyun club" id="clubDugme" type="button">
+        <img class="amblem" src="ikon-club.png" alt="" width="64" height="64">
+        <span class="ic"><span class="ad">CLUB LEGACY 27</span><span class="alt-yazi">Futbol menajerlik oyunu · Kayıt ol, ilk sen oyna</span>
+          <span class="rozetd beta"><i></i>Yeni · Kapalı beta</span></span>
+        <span class="ok" aria-hidden="true">→</span>
+      </button>
       <a class="oyun cephe" id="cepheKart" href="https://play.google.com/store/apps/details?id=co.ata.cephe" target="_blank" rel="noopener">
         <img class="amblem" src="ikon-cephe.png" alt="" width="64" height="64">
         <span class="ic"><span class="ad">CEPHE</span><span class="alt-yazi">Büyük strateji · Android</span>
@@ -254,10 +260,10 @@ textarea{resize:vertical;min-height:130px}
   <section class="kart" id="adim2" hidden>
     <div class="adimlar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
     <div class="adim-no">Adım 2 / 3</div>
-    <div class="oyun-etiket">SANCAK · Kapalı beta kaydı</div>
+    <div class="oyun-etiket"><span data-oyun-ad>SANCAK</span> · Kapalı beta kaydı</div>
     <h2>Merhaba, ilginiz için teşekkürler 🙏</h2>
     <div class="metin">
-      <p>SANCAK şu an Google Play'de kapalı betada, bu yüzden aramada görünmüyor.</p>
+      <p><span data-oyun-ad>SANCAK</span> şu an Google Play'de kapalı betada, bu yüzden aramada görünmüyor.</p>
       <p>Katılmak için Play Store'da kullandığınız Gmail adresini yazmanız yeterli. Sizi test listesine ekleyip Google Play bağlantısını göndeririz, oyunu oradan normal şekilde kurarsınız.</p>
       <p>Adresiniz yalnızca test listesi için kullanılır, kimseyle paylaşılmaz. Şifre ya da başka bilgi istemiyoruz. Katılım ücretsiz, şimdilik yalnızca Android.</p>
       <p class="imza">AtaCoplay</p>
@@ -275,8 +281,8 @@ textarea{resize:vertical;min-height:130px}
   <section class="kart" id="adim3" hidden>
     <div class="adimlar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
     <div class="adim-no">Adım 3 / 3</div>
-    <div class="oyun-etiket">SANCAK · Kapalı beta</div>
-    <h2>Tahmini 1 saat içerisinde kapalı betaya erişim sağlayacaksınız</h2>
+    <div class="oyun-etiket"><span data-oyun-ad>SANCAK</span> · Kapalı beta</div>
+    <h2 id="adim3Baslik">Tahmini 1 saat içerisinde kapalı betaya erişim sağlayacaksınız</h2>
     <div class="metin">
       <p>Bu bir test sürümüdür; oyunun tam sürümü henüz yayınlanmamıştır. Karşılaşabileceğiniz hata ve eksikleri lütfen bunu göz önünde bulundurarak değerlendirin.</p>
       <p>Görüşleriniz bizim için çok değerli. Oyunun gelişimine katkıda bulunmak isterseniz fikir ve önerilerinizi <span class="posta" style="color:var(--pirinc)">ata.coplay@gmail.com</span> adresine iletebilirsiniz.</p>
@@ -307,7 +313,7 @@ textarea{resize:vertical;min-height:130px}
     <h2>Fikrini bizimle paylaş</h2>
     <p class="soluk">Oyun hakkında öneri, istek ya da hata bildirimi yazabilirsin. Gelen her mesajı okuyoruz.</p>
     <form class="alan" id="oneriForm" novalidate style="gap:14px">
-      <div class="alan"><label for="oneriOyun">Hangi oyun?</label><select id="oneriOyun" style="width:100%;font:16px/1.3 var(--govde);color:var(--metin);background:var(--zemin);border:1px solid var(--cizgi);border-radius:4px;padding:14px 12px"><option value="CEPHE">CEPHE</option><option value="SANCAK">SANCAK</option></select></div>
+      <div class="alan"><label for="oneriOyun">Hangi oyun?</label><select id="oneriOyun" style="width:100%;font:16px/1.3 var(--govde);color:var(--metin);background:var(--zemin);border:1px solid var(--cizgi);border-radius:4px;padding:14px 12px"><option value="CEPHE">CEPHE</option><option value="SANCAK">SANCAK</option><option value="CLUB LEGACY 27">CLUB LEGACY 27</option></select></div>
       <div class="alan"><label for="oneriMetin">Önerin</label><textarea id="oneriMetin" maxlength="1000" rows="6" placeholder="Örneğin: Haritaya yeni bir bina türü eklensin…"></textarea><div class="sayac" id="oneriSayac">0 / 1000</div></div>
       <div class="alan"><label for="oneriGorsel">Görsel (isteğe bağlı, en çok 3)</label>
         <input type="file" id="oneriGorsel" accept="image/*" multiple hidden>
@@ -393,7 +399,7 @@ textarea{resize:vertical;min-height:130px}
 
   <!-- YÖNETİCİ PANEL -->
   <section class="kart" id="adminPanel" hidden>
-    <div class="arac"><div class="adim-no" id="panelBaslik">Yönetici paneli</div><a class="dugme ikincil" id="oyunGecis" href="#admin-cephe">Cephe arşivi</a><a class="dugme ikincil" href="#topluluk">💬 Topluluk</a><span class="bosluk"></span><button class="dugme ikincil" type="button" id="cikisDugme">Çıkış</button></div>
+    <div class="arac"><div class="adim-no" id="panelBaslik">Yönetici paneli</div><a class="dugme ikincil" id="oyunGecis" href="#admin-cephe">Cephe arşivi</a><a class="dugme ikincil" id="oyunGecis2" href="#admin-club">Club Legacy 27</a><a class="dugme ikincil" href="#topluluk">💬 Topluluk</a><span class="bosluk"></span><button class="dugme ikincil" type="button" id="cikisDugme">Çıkış</button></div>
     <div class="sekmeler" role="tablist">
       <button class="sekme on" type="button" id="sekmeYeni" role="tab">Yeni e-postalar <span class="rozet" id="yeniSay">0</span></button>
       <button class="sekme" type="button" id="sekmeTamam" role="tab">Tamamlananlar <span class="rozet sifir" id="tamamSay">0</span></button>
@@ -461,7 +467,7 @@ textarea{resize:vertical;min-height:130px}
     </form>
   </section>
 
-  <footer class="alt">© AtaCoplay · CEPHE · SANCAK · <a href="#topluluk" style="color:var(--soluk)">Topluluk</a></footer>
+  <footer class="alt">© AtaCoplay · CEPHE · SANCAK · CLUB LEGACY 27 · <a href="#topluluk" style="color:var(--soluk)">Topluluk</a></footer>
 </main>
 
 <script src="ayar.js"></script>
@@ -502,14 +508,27 @@ textarea{resize:vertical;min-height:130px}
   /* ---------- Oyun ayrımı ----------
      SANCAK kaydının kimliği SHA-256("sancak:" + e-posta), eski CEPHE kayıtlarınınki SHA-256(e-posta).
      Böylece aynı adres iki oyuna da kaydolabilir ve Firestore kuralı değişmeden yönetici listeyi oyuna göre ayırır.
-     Yönetici: #admin → SANCAK, #admin-cephe → CEPHE arşivi. Play bağlantısı: ayar/genel.sancakLink (SANCAK), .link (CEPHE). */
-  var ONEK = "sancak:";
-  function elleBelge(){ return panelOyun() === "cephe" ? "elle" : "elle_sancak"; }
-  function panelOyun(){ return location.hash === "#admin-cephe" ? "cephe" : "sancak"; }
+     CLUB LEGACY 27 kaydınınki SHA-256("club:" + e-posta).
+     Yönetici: #admin → SANCAK, #admin-cephe → CEPHE arşivi, #admin-club → CLUB LEGACY 27.
+     Play bağlantısı: ayar/genel.sancakLink (SANCAK), .link (CEPHE), .clubLink (CLUB LEGACY 27; boşsa aşağıdaki varsayılan). */
+  var ONEK = "sancak:", ONEK_CLUB = "club:";
+  var CLUB_LINK = "https://play.google.com/apps/testing/co.ata.futbol";
+  var PANEL = {
+    sancak:{ ad:"SANCAK", hash:"#admin", elle:"elle_sancak", link:"sancakLink", etiket:"SANCAK test bağlantısı (kayıt tamamlanınca oyuncuya gösterilir)" },
+    cephe:{ ad:"CEPHE arşivi", hash:"#admin-cephe", elle:"elle", link:"link", etiket:"CEPHE indirme bağlantısı" },
+    club:{ ad:"CLUB LEGACY 27", hash:"#admin-club", elle:"elle_club", link:"clubLink", etiket:"CLUB LEGACY 27 test bağlantısı (kayıt tamamlanınca oyuncuya gösterilir)" }
+  };
+  var sonAyar = null;
+  function linkDoldur(){ var a = sonAyar, alan = PANEL[panelOyun()].link;
+    if (!$("linkGir").value) $("linkGir").value = (a && a[alan]) || (alan === "link" ? A.PLAY_LINK || "" : alan === "clubLink" ? CLUB_LINK : ""); }
+  function elleBelge(){ return PANEL[panelOyun()].elle; }
+  // Tarayıcıdaki kopya oyuna göre ayrı: ortak olsaydı SANCAK listesi yeni oyunun boş listesine yazılırdı.
+  function elleLS(){ return panelOyun() === "club" ? "beta_elle_club" : "beta_elle"; }
+  function panelOyun(){ return location.hash === "#admin-cephe" ? "cephe" : location.hash === "#admin-club" ? "club" : "sancak"; }
   var OYUN = {};
   function oyunAyir(d, cb){
     var hedef = panelOyun(), bek = d.filter(function(k){ return !(k.id in OYUN); });
-    Promise.all(bek.map(function(k){ return ozet(ONEK + (k.eposta || "")).then(function(h){ OYUN[k.id] = h === k.id ? "sancak" : "cephe"; }); }))
+    Promise.all(bek.map(function(k){ return Promise.all([ozet(ONEK + (k.eposta || "")), ozet(ONEK_CLUB + (k.eposta || ""))]).then(function(h){ OYUN[k.id] = h[0] === k.id ? "sancak" : h[1] === k.id ? "club" : "cephe"; }); }))
       .then(function(){ cb(d.filter(function(k){ return OYUN[k.id] === hedef; })); });
   }
 
@@ -630,8 +649,17 @@ textarea{resize:vertical;min-height:130px}
   var BOLUMLER = ["adim1","adim2","adim3","oneri","topluluk","adminGiris","adminPanel"];
   function goster(id){ BOLUMLER.forEach(function(b){ $(b).hidden = (b !== id); }); window.scrollTo(0,0); }
 
-  var playLink = A.SANCAK_LINK || "";
-  function linkGuncelle(){ $("playLink").href = playLink || "#"; $("playLink").hidden = !playLink; $("linkYok").hidden = !!playLink; }
+  var LINK = { sancak: A.SANCAK_LINK || "", club: CLUB_LINK };
+  var KAYIT = { sancak:{ ad:"SANCAK", onek:ONEK, ls:"sancak_kayit", baslik:$("adim3Baslik").textContent },
+                club:{ ad:"CLUB LEGACY 27", onek:ONEK_CLUB, ls:"club_kayit", baslik:"Kaydınız alındı, sizi en kısa sürede kapalı betaya ekleyeceğiz" } };
+  var secilen = "sancak";
+  function oyunSec(o){
+    secilen = o;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-oyun-ad]"), function(x){ x.textContent = KAYIT[o].ad; });
+    $("adim3Baslik").textContent = KAYIT[o].baslik; $("postaHata").textContent = ""; linkGuncelle();
+  }
+  function kayitOku(o){ try { var k = JSON.parse(LS.al(KAYIT[o].ls)); return k && k.id ? k : null; } catch(e){ return null; } }
+  function linkGuncelle(){ var playLink = LINK[secilen]; $("playLink").href = playLink || "#"; $("playLink").hidden = !playLink; $("linkYok").hidden = !!playLink; }
 
   var izlenen = null;
   function durumGoster(k){
@@ -650,7 +678,9 @@ textarea{resize:vertical;min-height:130px}
     if (izlenen !== id) { izlenen = id; durumGoster(null); API.izle(id, function(k){ if (izlenen === id) durumGoster(k); }); }
   }
 
-  $("katilDugme").onclick = function(){ goster("adim2"); setTimeout(function(){ $("eposta").focus(); }, 50); };
+  function clubAc(){ oyunSec("club"); var k = kayitOku("club"); if (k) { kayitAc(k.id, k.eposta); return; } goster("adim2"); setTimeout(function(){ $("eposta").focus(); }, 50); }
+  $("clubDugme").onclick = clubAc;
+  $("katilDugme").onclick = function(){ oyunSec("sancak"); goster("adim2"); setTimeout(function(){ $("eposta").focus(); }, 50); };
 
   $("postaForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -658,17 +688,18 @@ textarea{resize:vertical;min-height:130px}
     $("postaHata").textContent = "";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) || e.length > 120) { $("postaHata").textContent = "Geçerli bir e-posta adresi yazın (ör. ornek@gmail.com)."; return; }
     var d = $("gonderDugme"); d.disabled = true; d.textContent = "Gönderiliyor…";
-    var id;
-    ozet(ONEK + e).then(function(h){ id = h; return API.kayitGetir(id); })
+    var id, o = secilen;
+    ozet(KAYIT[o].onek + e).then(function(h){ id = h; return API.kayitGetir(id); })
       .then(function(var_){ return var_ ? null : API.kayitOlustur(id, e); })
-      .then(function(){ LS.koy("sancak_kayit", JSON.stringify({ id:id, eposta:e })); kayitAc(id, e); })
+      .then(function(){ LS.koy(KAYIT[o].ls, JSON.stringify({ id:id, eposta:e })); kayitAc(id, e); })
       .catch(function(){ $("postaHata").textContent = "Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin."; })
       .then(function(){ d.disabled = false; d.textContent = "Gönder"; });
   });
 
-  $("geriDugme").onclick = function(){ goster("adim1"); };
-  $("secimeDon").onclick = function(){ goster("adim1"); };
-  $("farkliDugme").onclick = function(){ LS.sil("sancak_kayit"); izlenen = null; $("eposta").value = ""; goster("adim2"); setTimeout(function(){ $("eposta").focus(); }, 50); };
+  function secime(){ if (location.hash === "#club") history.replaceState(null, "", location.pathname + location.search); goster("adim1"); }
+  $("geriDugme").onclick = secime;
+  $("secimeDon").onclick = secime;
+  $("farkliDugme").onclick = function(){ LS.sil(KAYIT[secilen].ls); izlenen = null; $("eposta").value = ""; goster("adim2"); setTimeout(function(){ $("eposta").focus(); }, 50); };
   $("tekrarDugme").onclick = $("farkliDugme").onclick;
 
   /* ---------- Öneri ---------- */
@@ -850,10 +881,11 @@ textarea{resize:vertical;min-height:130px}
 
   function panelKur(){
     if (panelKuruldu) return; panelKuruldu = true; panelKurulanOyun = panelOyun();
-    var cephe = panelKurulanOyun === "cephe";
-    $("panelBaslik").textContent = "Yönetici paneli · " + (cephe ? "CEPHE arşivi" : "SANCAK");
-    $("oyunGecis").textContent = cephe ? "SANCAK paneli" : "Cephe arşivi"; $("oyunGecis").href = cephe ? "#admin" : "#admin-cephe";
-    $("linkForm").querySelector("label").textContent = cephe ? "CEPHE indirme bağlantısı" : "SANCAK test bağlantısı (kayıt tamamlanınca oyuncuya gösterilir)";
+    $("elleGir").value = LS.al(elleLS()) || ""; $("linkGir").value = ""; linkDoldur();
+    $("panelBaslik").textContent = "Yönetici paneli · " + PANEL[panelKurulanOyun].ad;
+    ["sancak","cephe","club"].filter(function(o){ return o !== panelKurulanOyun; }).forEach(function(o, i){
+      var b = $(i ? "oyunGecis2" : "oyunGecis"); b.textContent = PANEL[o].ad; b.href = PANEL[o].hash; });
+    $("linkForm").querySelector("label").textContent = PANEL[panelKurulanOyun].etiket;
     var hata = function(){ $("yeniListe").innerHTML = '<div class="bos">Liste okunamadı. Bu hesap yönetici olarak tanımlı değil ya da kurallar yayınlanmadı.</div>'; };
     API.listeIzle("beklemede", function(d0){ oyunAyir(d0, function(d){
       d.sort(function(a,b){ return ms(a.olusturma) - ms(b.olusturma); });
@@ -865,10 +897,10 @@ textarea{resize:vertical;min-height:130px}
       if (!elleHazir) {
         elleHazir = true;
         if (!uzak && yerel.trim()) { elleKaydet(true); }
-        else if (uzak !== yerel) { $("elleGir").value = uzak; LS.koy("beta_elle", uzak); }
+        else if (uzak !== yerel) { $("elleGir").value = uzak; LS.koy(elleLS(), uzak); }
         $("elleDurum").textContent = "Liste kaydedildi, tüm cihazlarında aynı.";
       } else if (uzak !== yerel && document.activeElement !== $("elleGir") && uzak !== sonGonderilen) {
-        $("elleGir").value = uzak; LS.koy("beta_elle", uzak);
+        $("elleGir").value = uzak; LS.koy(elleLS(), uzak);
       }
       sonGonderilen = uzak;
       esleHesapla();
@@ -994,10 +1026,10 @@ textarea{resize:vertical;min-height:130px}
   /* ---------- Elle girilen adreslerle eşleştirme ---------- */
   var esleSet = {}, esleler = [], tamamlar = [], benzersiz = [], tasinacak = [];
   var elleHazir = false, tamamHazir = false, elleUzak = true, elleKayitZaman = null, sonGonderilen = null;
-  try { $("elleGir").value = LS.al("beta_elle") || ""; } catch(e){}
+  try { $("elleGir").value = LS.al(elleLS()) || ""; } catch(e){}
   function elleKaydet(hemen){
     var m = $("elleGir").value;
-    LS.koy("beta_elle", m);
+    LS.koy(elleLS(), m);
     if (!elleUzak) return;
     clearTimeout(elleKayitZaman);
     elleKayitZaman = setTimeout(function(){
@@ -1121,7 +1153,7 @@ textarea{resize:vertical;min-height:130px}
     ev.preventDefault();
     var l = $("linkGir").value.trim();
     if (!/^https:\/\//.test(l)) { bilgi("Bağlantı https:// ile başlamalı."); return; }
-    API.ayarKaydet(panelOyun() === "cephe" ? "link" : "sancakLink", l).then(function(){ bilgi("Bağlantı kaydedildi."); }).catch(function(){ bilgi("Bağlantı kaydedilemedi."); });
+    API.ayarKaydet(PANEL[panelOyun()].link, l).then(function(){ bilgi("Bağlantı kaydedildi."); }).catch(function(){ bilgi("Bağlantı kaydedilemedi."); });
   });
   $("girisForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -1137,18 +1169,19 @@ textarea{resize:vertical;min-height:130px}
   var oturum = null;
   function adminMi(u){ return !!u && (DEMO || (u.email || "").toLowerCase() === (A.ADMIN_EPOSTA || "").toLowerCase()); }
   function yonlendir(){
-    var admin = location.hash === "#admin" || location.hash === "#admin-cephe";
+    var admin = /^#admin(-cephe|-club)?$/.test(location.hash);
     $("sar").classList.toggle("genis", location.hash === "#topluluk");
     if (location.hash === "#topluluk") { $("ustEtiket").textContent = "Topluluk"; goster("topluluk"); if (window.TOPLULUK) TOPLULUK.ac(); return; }
     if (admin && panelKuruldu && panelKurulanOyun !== panelOyun()) { location.reload(); return; }
-    $("ustEtiket").textContent = admin ? "Yönetim · " + (panelOyun() === "cephe" ? "CEPHE arşivi" : "SANCAK") : "Oyuncu Kayıt";
+    $("ustEtiket").textContent = admin ? "Yönetim · " + PANEL[panelOyun()].ad : "Oyuncu Kayıt";
     if (admin) {
       if (adminMi(oturum)) { goster("adminPanel"); panelKur(); sekme(aktifSekme); }
       else goster("adminGiris");
       return;
     }
-    var k = null; try { k = JSON.parse(LS.al("sancak_kayit")); } catch(e){}
-    if (k && k.id) kayitAc(k.id, k.eposta); else if ($("adim2").hidden && $("adim3").hidden) goster("adim1");
+    if (location.hash === "#club") { if ($("adim2").hidden || secilen !== "club") clubAc(); return; }
+    var o = kayitOku("sancak") ? "sancak" : "club", k = kayitOku(o);
+    if (k && $("adim2").hidden) { oyunSec(o); kayitAc(k.id, k.eposta); } else if ($("adim2").hidden && $("adim3").hidden) goster("adim1");
     else if (!$("adminGiris").hidden || !$("adminPanel").hidden || !$("topluluk").hidden) goster("adim1");
   }
 
@@ -1157,16 +1190,17 @@ textarea{resize:vertical;min-height:130px}
   linkGuncelle();
   hazirla().then(function(){
     if (window.TOPLULUK) TOPLULUK.kur(DEMO ? null : firebase);
-    API.ayarIzle(function(a){ var alan = panelOyun() === "cephe" ? "link" : "sancakLink";
-      if (a && a.sancakLink) { playLink = a.sancakLink; linkGuncelle(); }
-      if (!$("linkGir").value) $("linkGir").value = (a && a[alan]) || (alan === "link" ? A.PLAY_LINK || "" : ""); });
+    API.ayarIzle(function(a){
+      if (a && a.sancakLink) LINK.sancak = a.sancakLink; if (a && a.clubLink) LINK.club = a.clubLink; linkGuncelle();
+      sonAyar = a; linkDoldur(); });
     API.oturumIzle(function(u){ oturum = u; oneriKimlik(); if (window.TOPLULUK) TOPLULUK.oturum(u); yonlendir(); });
     window.addEventListener("hashchange", yonlendir);
     yonlendir();
   }).catch(function(){
     goster("adim1");
     $("katilDugme").disabled = true;
-    $("katilDugme").querySelector(".alt-yazi").textContent = "Bağlantı kurulamadı, sayfayı yenileyin";
+    $("clubDugme").disabled = true;
+    $("clubDugme").querySelector(".alt-yazi").textContent = $("katilDugme").querySelector(".alt-yazi").textContent = "Bağlantı kurulamadı, sayfayı yenileyin";
   });
 })();
 </script>
