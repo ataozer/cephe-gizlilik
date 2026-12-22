@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>AtaCoplay Kayıt</title>
-<meta name="description" content="AtaCoplay oyunları: CEPHE Google Play'de, CLUB LEGACY 27 ve SANCAK kapalı betada. Gmail adresini yaz, 1 dakikada test listesine gir.">
+<meta name="description" content="AtaCoplay oyunları: CEPHE ve SANCAK Google Play'de, CLUB LEGACY 27 kapalı betada. Gmail adresini yaz, 1 dakikada test listesine gir.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AtaCoplay">
-<meta property="og:title" content="AtaCoplay Kayıt · SANCAK kapalı beta">
-<meta property="og:description" content="CEPHE Google Play'de. SANCAK kapalı betasına Gmail adresinle 1 dakikada katıl.">
+<meta property="og:title" content="AtaCoplay Kayıt · CLUB LEGACY 27 kapalı beta">
+<meta property="og:description" content="CEPHE ve SANCAK Google Play'de. CLUB LEGACY 27 kapalı betasına Gmail adresinle 1 dakikada katıl.">
 <meta property="og:url" content="https://ataozer.github.io/cephe-gizlilik/beta/">
 <meta property="og:image" content="https://ataozer.github.io/cephe-gizlilik/beta/onizleme.png">
 <meta property="og:image:width" content="1200">
@@ -231,7 +231,7 @@ textarea{resize:vertical;min-height:130px}
     <div class="adimlar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <div class="adim-no">Adım 1 / 3 · Oyununu seç</div>
     <h1>Oyunlarımıza katıl.</h1>
-    <p class="soluk">CEPHE'yi Google Play'den hemen indir ya da CLUB LEGACY 27 ve SANCAK kapalı betalarına kayıt ol.</p>
+    <p class="soluk">CEPHE ve SANCAK'ı Google Play'den hemen indir ya da yeni oyunumuz CLUB LEGACY 27'nin kapalı betasına kayıt ol.</p>
     <div class="oyunlar">
       <button class="oyun club" id="clubDugme" type="button">
         <img class="amblem" src="ikon-club.png" alt="" width="64" height="64">
@@ -245,12 +245,12 @@ textarea{resize:vertical;min-height:130px}
           <span class="rozetd play"><i></i>Şu anda Google Play'de</span></span>
         <span class="ok" aria-hidden="true">↗</span>
       </a>
-      <button class="oyun sancak" id="katilDugme" type="button">
+      <a class="oyun sancak" id="sancakKart" href="https://play.google.com/store/apps/details?id=co.ata.sancak" target="_blank" rel="noopener">
         <img class="amblem" src="ikon-sancak.png" alt="" width="64" height="64">
-        <span class="ic"><span class="ad">SANCAK</span><span class="alt-yazi">Yeni oyunumuz · Kayıt ol, ilk sen oyna</span>
-          <span class="rozetd beta"><i></i>Aktif kapalı beta</span></span>
-        <span class="ok" aria-hidden="true">→</span>
-      </button>
+        <span class="ic"><span class="ad">SANCAK</span><span class="alt-yazi">Beylikler Çağı · Android</span>
+          <span class="rozetd play"><i></i>Şu anda Google Play'de</span></span>
+        <span class="ok" aria-hidden="true">↗</span>
+      </a>
     </div>
     <a class="topluluk-giris" href="#topluluk"><span class="buyuk">💬</span><span><b>TOPLULUK</b><small>Oyuncularla sohbet et, fikrini paylaş, ekran görüntüsü yükle. Cevaplarımızı burada görürsün.</small></span></a>
     <button class="dugme ikincil genis" id="oneriDugme" type="button">💡 Öneri gönder</button>
@@ -680,7 +680,6 @@ textarea{resize:vertical;min-height:130px}
 
   function clubAc(){ oyunSec("club"); var k = kayitOku("club"); if (k) { kayitAc(k.id, k.eposta); return; } goster("adim2"); setTimeout(function(){ $("eposta").focus(); }, 50); }
   $("clubDugme").onclick = clubAc;
-  $("katilDugme").onclick = function(){ oyunSec("sancak"); goster("adim2"); setTimeout(function(){ $("eposta").focus(); }, 50); };
 
   $("postaForm").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -1198,9 +1197,8 @@ textarea{resize:vertical;min-height:130px}
     yonlendir();
   }).catch(function(){
     goster("adim1");
-    $("katilDugme").disabled = true;
     $("clubDugme").disabled = true;
-    $("clubDugme").querySelector(".alt-yazi").textContent = $("katilDugme").querySelector(".alt-yazi").textContent = "Bağlantı kurulamadı, sayfayı yenileyin";
+    $("clubDugme").querySelector(".alt-yazi").textContent = "Bağlantı kurulamadı, sayfayı yenileyin";
   });
 })();
 </script>
